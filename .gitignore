@@ -7,3 +7,6 @@ data/*.sqlite.tmp
 .freebuff/
 IMG_*.JPG
 Khushbu sahu.jpg
+
+.vercel
+.env*

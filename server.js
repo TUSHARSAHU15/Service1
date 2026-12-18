@@ -9,6 +9,10 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
 
 app.disable('x-powered-by');
+// Make sure the database is ready before the first request (also on Vercel)
+app.use(async (req, res, next) => {
+  try { await db.initDb(); next(); } catch (err) { next(err); }
+});
 app.use(express.json({ limit: '100kb' }));
 app.use(h.attachUser);
 
@@ -55,4 +59,7 @@ if (require.main === module) {
   start().catch(err => { console.error('Server start fail:', err); process.exit(1); });
 }
 
-module.exports = { app, start };
+// Vercel detects server.js as the Express entry and calls the default export
+module.exports = app;
+module.exports.app = app;
+module.exports.start = start;
