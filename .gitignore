@@ -1,0 +1,9 @@
+node_modules/
+data/*.sqlite
+data/*.sqlite.tmp
+*.log
+.vercel/
+.cloud-attachments/
+.freebuff/
+IMG_*.JPG
+Khushbu sahu.jpg

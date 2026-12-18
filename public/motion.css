@@ -1,0 +1,419 @@
+/* ============ Apna Mistri — modern motion layer (phone apps, auth, admin) ============ */
+
+/* ---------- Keyframes ---------- */
+@keyframes mFadeUp{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@keyframes mFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes mScaleIn{from{opacity:0;transform:scale(.965) translate3d(0,12px,0)}to{opacity:1;transform:none}}
+@keyframes mCardUp{from{opacity:0;transform:translate3d(0,13px,0) scale(.988)}to{opacity:1;transform:none}}
+@keyframes mScreenForward{from{opacity:0;transform:translate3d(28px,0,0)}to{opacity:1;transform:none}}
+@keyframes mScreenBack{from{opacity:0;transform:translate3d(-26px,0,0)}to{opacity:1;transform:none}}
+@keyframes mScreenUp{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+@keyframes mPop{0%{transform:scale(.55);opacity:.35}62%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes mPopSoft{0%{transform:scale(.94)}62%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes mPricePop{0%{transform:scale(.86) translateY(3px);opacity:.5}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes mNavPop{0%{transform:translateY(4px) scale(.82)}60%{transform:translateY(-3px) scale(1.16)}100%{transform:translateY(-2px) scale(1.08)}}
+@keyframes mBarGrow{from{transform:scaleY(.03)}to{transform:scaleY(1)}}
+@keyframes mBarFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mRowIn{from{opacity:0;transform:translate3d(-8px,0,0)}to{opacity:1;transform:none}}
+@keyframes mBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.03)}}
+@keyframes mDeviceFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes mOrbA{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-26px,-34px,0) scale(1.1)}}
+@keyframes mOrbB{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(30px,26px,0) scale(1.12)}}
+@keyframes mGradient{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes mSheen{0%{transform:translateX(-160%) skewX(-16deg)}100%{transform:translateX(360%) skewX(-16deg)}}
+@keyframes mShine{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes mRingPulse{0%{box-shadow:0 0 0 0 rgba(47,143,70,.42),0 0 0 0 rgba(47,143,70,.28)}65%{box-shadow:0 0 0 12px rgba(47,143,70,0),0 0 0 24px rgba(47,143,70,0)}100%{box-shadow:0 0 0 0 rgba(47,143,70,0),0 0 0 0 rgba(47,143,70,0)}}
+@keyframes mDotPulse{0%,100%{box-shadow:0 0 0 0 rgba(236,122,28,.42)}55%{box-shadow:0 0 0 6px rgba(236,122,28,0)}}
+@keyframes mLivePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(225,114,26,.45)}55%{opacity:.88;box-shadow:0 0 0 5px rgba(225,114,26,0)}}
+@keyframes mQuoteGlow{from{box-shadow:0 0 0 0 rgba(236,122,28,0)}to{box-shadow:0 8px 20px rgba(236,122,28,.16)}}
+@keyframes mToastUp{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes mToastCenter{from{opacity:0;transform:translate(-50%,16px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes mSheetUp{from{transform:translateY(100%);opacity:.5}to{transform:translateY(0);opacity:1}}
+@keyframes mDimIn{from{opacity:0}to{opacity:1}}
+@keyframes mRipple{0%{transform:scale(0);opacity:.55}100%{transform:scale(1);opacity:0}}
+@keyframes mHeroZoom{from{transform:scale(1.09);opacity:.6}to{transform:scale(1);opacity:1}}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* ---------- Base interactions ---------- */
+button{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.m-ripple{position:absolute;border-radius:50%;pointer-events:none;background:var(--ripple,rgba(23,35,27,.13));transform:scale(0);opacity:.55;animation:mRipple .58s ease-out forwards;z-index:0}
+.btn-dark,.btn-green,.btn-orange,.pay-cta,.p-accept,.auth-submit,.cta-call,.cta-wa,.call-btn,.adm-btn.orange,.adm-btn.green,.adm-btn.blue,.adm-nav-btn.active,.svc-card.plumber,.p-accept,.pay-cta{--ripple:rgba(255,255,255,.34)}
+.btn,.auth-submit,.pay-cta,.p-accept,.p-quote-btn,.btn-green,.btn-orange,.btn-outline,.p-call,.call-btn,.cta-call,.cta-wa,.adm-btn,.adm-mini-btn{
+  transition:transform .17s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease;
+}
+.btn-outline,.p-call,.p-quote-btn{transition:transform .17s cubic-bezier(.2,.8,.2,1),background .2s ease,border-color .2s ease,box-shadow .2s ease}
+
+/* sheen sweep on main action buttons */
+.pay-cta::after,.p-accept::after,.auth-submit::after,.btn-green::after,.btn-orange::after{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:42%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);
+  transform:translateX(-160%) skewX(-16deg);
+}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover,.auth-submit:not([disabled]):hover,.pay-cta:hover,.p-accept:hover,.p-quote-btn:hover,.p-call:hover,.call-btn:hover,.cta-call:hover,.cta-wa:hover,.btn-outline:hover,.adm-btn:not([disabled]):hover,.adm-mini-btn:not([disabled]):hover{transform:translateY(-1.5px)}
+  .btn-dark:hover{box-shadow:0 14px 26px rgba(20,35,27,.26)}
+  .btn-green:hover,.btn-orange:hover,.pay-cta:hover,.p-accept:hover,.auth-submit:not([disabled]):hover{box-shadow:0 13px 26px rgba(214,98,16,.3)}
+  .btn-green:hover{box-shadow:0 13px 26px rgba(35,123,59,.3)}
+  .pay-cta:hover::after,.p-accept:hover::after,.auth-submit:not([disabled]):hover::after,.btn-green:hover::after,.btn-orange:hover::after{animation:mSheen .85s ease}
+  .btn:active,.auth-submit:not([disabled]):active,.pay-cta:active,.p-accept:active,.p-quote-btn:active{transform:translateY(1px) scale(.985)}
+}
+button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+/* ---------- Background & auth ---------- */
+.bg-orb{will-change:transform}
+.orb-a{animation:mOrbA 17s ease-in-out infinite alternate}
+.orb-b{animation:mOrbB 21s ease-in-out infinite alternate}
+.auth-card{animation:mScaleIn .55s cubic-bezier(.2,.8,.2,1) backwards}
+.auth-hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(280px circle at var(--mx,78%) var(--my,18%),rgba(255,255,255,.12),transparent 62%);
+  opacity:0;transition:opacity .45s ease;
+}
+.auth-hero:hover::before{opacity:1}
+.auth-hero > *{position:relative;z-index:1;animation:mFadeUp .58s cubic-bezier(.2,.8,.2,1) backwards}
+.auth-hero .ah-brand{animation-delay:.06s}
+.auth-hero h1{animation-delay:.14s}
+.auth-hero > p{animation-delay:.22s}
+.auth-hero .ah-points{animation-delay:.3s}
+.auth-hero .ah-apps{animation-delay:.4s}
+.auth-hero .ah-foot{animation-delay:.48s}
+.auth-panel > *{animation:mFadeUp .48s cubic-bezier(.2,.8,.2,1) backwards}
+.auth-panel .auth-head{animation-delay:.1s}
+.auth-panel .auth-seg{animation-delay:.16s}
+.auth-panel form > *{animation:mFadeUp .4s cubic-bezier(.2,.8,.2,1) backwards}
+.auth-panel form > *:nth-child(1){animation-delay:.2s}
+.auth-panel form > *:nth-child(2){animation-delay:.25s}
+.auth-panel form > *:nth-child(3){animation-delay:.3s}
+.auth-panel form > *:nth-child(4){animation-delay:.35s}
+.auth-panel form > *:nth-child(5){animation-delay:.4s}
+.auth-panel form > *:nth-child(6){animation-delay:.45s}
+.auth-panel .demo-box,.auth-panel .auth-note{animation-delay:.34s}
+.auth-seg button,.role-toggle button,.demo-btn,.area-opt{transition:transform .18s cubic-bezier(.2,.8,.2,1),background .2s ease,border-color .2s ease,box-shadow .22s ease,color .2s ease}
+.demo-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(25,45,30,.1)}
+.role-toggle button:hover{border-color:#e7b98c}
+.field-box{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.auth-submit{position:relative;overflow:hidden}
+.auth-error{animation:mFadeUp .28s ease backwards}
+
+/* ---------- Side panel / phone frame ---------- */
+/* Keep the phone frame still so every button stays easy to click. Motion stays on decorative layers. */
+@media (hover:hover) and (pointer:fine){
+  .feat{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .2s ease}
+  .feat:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(30,50,35,.08);border-color:rgba(47,143,70,.2)}
+}
+.step-card{position:relative;overflow:hidden}
+.progress span{background-image:linear-gradient(90deg,#ff9a42,#f2c65a 35%,#85d377 65%,#ffb066);background-size:220% 100%;animation:mGradient 3.2s ease-in-out infinite alternate}
+.side-user{transition:transform .2s ease,box-shadow .2s ease}
+@media (hover:hover){.side-user:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(30,50,35,.08)}}
+
+/* ---------- Screen transitions (replaced .enter from render()) ---------- */
+.view-scroll{scroll-behavior:smooth}
+.view-scroll.m-forward{animation:mScreenForward .34s cubic-bezier(.2,.8,.2,1) backwards}
+.view-scroll.m-back{animation:mScreenBack .34s cubic-bezier(.2,.8,.2,1) backwards}
+.view-scroll.m-up{animation:mScreenUp .36s cubic-bezier(.2,.8,.2,1) backwards}
+.view-scroll.m-stagger{animation:none}
+
+/* staggered cards on screen change / data load */
+.view-scroll.m-forward .svc-card,.view-scroll.m-up .svc-card,.view-scroll.m-back .svc-card,
+.view-scroll.m-stagger .shop-card,.view-scroll.m-forward .shop-card,.view-scroll.m-up .shop-card,
+.view-scroll.m-stagger .booking-card,.view-scroll.m-up .booking-card,.view-scroll.m-forward .booking-card,
+.view-scroll.m-forward .rate-row,.view-scroll.m-up .rate-row,
+.view-scroll.m-forward .review-card,.view-scroll.m-up .review-card,
+.view-scroll.m-forward .select-row,.view-scroll.m-up .select-row,
+.view-scroll.m-forward .date-card,.view-scroll.m-up .date-card,.view-scroll.m-forward .time-chip,.view-scroll.m-up .time-chip,
+.view-scroll.m-forward .sum-card,.view-scroll.m-up .sum-card,
+.view-scroll.m-forward .help-card,.view-scroll.m-up .help-card,
+.view-scroll.m-up .rate-edit-row,.view-scroll.m-forward .rate-edit-row,
+.view-scroll.m-up .pay-row,.view-scroll.m-up .earn-hero,
+.view-scroll.m-forward .krishi-row,.view-scroll.m-up .krishi-row{animation:mCardUp .42s cubic-bezier(.2,.8,.2,1) backwards}
+.view-scroll.m-stagger .shop-card:nth-child(2),.view-scroll.m-forward .shop-card:nth-child(2){animation-delay:.04s}
+.view-scroll.m-stagger .shop-card:nth-child(3),.view-scroll.m-forward .shop-card:nth-child(3){animation-delay:.08s}
+.view-scroll.m-stagger .shop-card:nth-child(4),.view-scroll.m-forward .shop-card:nth-child(4){animation-delay:.12s}
+.view-scroll.m-stagger .shop-card:nth-child(5),.view-scroll.m-forward .shop-card:nth-child(5){animation-delay:.16s}
+.view-scroll.m-stagger .shop-card:nth-child(n+6),.view-scroll.m-forward .shop-card:nth-child(n+6){animation-delay:.2s}
+.view-scroll.m-stagger .booking-card:nth-child(2),.view-scroll.m-up .booking-card:nth-child(2),.view-scroll.m-forward .booking-card:nth-child(2){animation-delay:.06s}
+.view-scroll.m-stagger .booking-card:nth-child(3),.view-scroll.m-up .booking-card:nth-child(3),.view-scroll.m-forward .booking-card:nth-child(3){animation-delay:.12s}
+.view-scroll.m-stagger .booking-card:nth-child(n+4){animation-delay:.18s}
+.view-scroll.m-forward .svc-card:nth-child(2){animation-delay:.05s}
+.view-scroll.m-forward .svc-card:nth-child(3){animation-delay:.1s}
+.view-scroll.m-forward .svc-card:nth-child(4){animation-delay:.15s}
+.view-scroll.m-forward .svc-card:nth-child(5){animation-delay:.2s}
+.view-scroll.m-forward .select-row:nth-child(2){animation-delay:.04s}
+.view-scroll.m-forward .select-row:nth-child(3){animation-delay:.08s}
+.view-scroll.m-forward .select-row:nth-child(4){animation-delay:.12s}
+.view-scroll.m-forward .select-row:nth-child(n+5){animation-delay:.16s}
+.view-scroll.m-forward .rate-row:nth-child(2){animation-delay:.04s}
+.view-scroll.m-forward .rate-row:nth-child(3){animation-delay:.08s}
+.view-scroll.m-forward .rate-row:nth-child(4){animation-delay:.12s}
+.view-scroll.m-forward .rate-row:nth-child(n+5){animation-delay:.16s}
+.view-scroll.m-forward .help-card:nth-child(2){animation-delay:.05s}
+.view-scroll.m-forward .help-card:nth-child(3){animation-delay:.1s}
+.view-scroll.m-up .rate-edit-row:nth-child(2){animation-delay:.04s}
+.view-scroll.m-up .rate-edit-row:nth-child(3){animation-delay:.08s}
+.view-scroll.m-up .rate-edit-row:nth-child(4){animation-delay:.12s}
+.view-scroll.m-up .rate-edit-row:nth-child(n+5){animation-delay:.16s}
+.view-scroll.m-up .pay-row:nth-child(2){animation-delay:.05s}
+.view-scroll.m-up .pay-row:nth-child(3){animation-delay:.1s}
+.view-scroll.m-up .pay-row:nth-child(n+4){animation-delay:.15s}
+.view-scroll.m-forward .date-card:nth-child(2){animation-delay:.05s}
+.view-scroll.m-forward .date-card:nth-child(3){animation-delay:.1s}
+.view-scroll.m-forward .time-chip:nth-child(2){animation-delay:.03s}
+.view-scroll.m-forward .time-chip:nth-child(3){animation-delay:.06s}
+.view-scroll.m-forward .time-chip:nth-child(4){animation-delay:.09s}
+.view-scroll.m-forward .time-chip:nth-child(n+5){animation-delay:.12s}
+#searchResults .shop-card{animation:mCardUp .34s cubic-bezier(.2,.8,.2,1) backwards}
+#searchResults .shop-card:nth-child(3){animation-delay:.05s}
+#searchResults .shop-card:nth-child(4){animation-delay:.1s}
+#searchResults .shop-card:nth-child(n+5){animation-delay:.15s}
+
+/* ---------- Customer home / list / detail ---------- */
+.promo-banner,.subhead,.krishi-banner,.earn-hero{background-size:190% 100%;animation:mGradient 7s ease-in-out infinite alternate}
+@media (hover:hover) and (pointer:fine){
+  .svc-card{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,border-color .22s ease}
+  .svc-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(25,45,30,.13)}
+  .svc-card:hover .svc-ico{transform:rotate(-7deg) scale(1.1)}
+  .krishi-row{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease}
+  .krishi-row:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(50,100,40,.1)}
+  .shop-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(25,45,30,.1);border-color:#d3ded0}
+  .shop-card:hover .shop-ico{transform:scale(1.07) rotate(-4deg)}
+  .select-row:hover{border-color:#bfd6b9;background:#fbfdf9}
+  .rate-row{transition:transform .18s ease,border-color .18s ease,box-shadow .2s ease}
+  .rate-row:hover{transform:translateX(3px);border-color:#d8e3d2;box-shadow:0 5px 14px rgba(25,45,30,.06)}
+  .help-card{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .2s ease}
+  .help-card:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(25,45,30,.08);border-color:#d5e2d0}
+  .review-card{transition:transform .18s ease,border-color .2s ease}
+  .review-card:hover{transform:translateY(-1px);border-color:#d6e2d0}
+  .p-call:hover{background:#f4f9f2}
+  .btn-outline:hover{background:#f7faf5;border-color:#b9cbb4}
+  .icon-btn:hover,.round-btn:hover,.sheet-close:hover{transform:scale(1.06)}
+  .sheet-close:hover{transform:rotate(90deg)}
+}
+.svc-ico,.shop-ico,.icon-btn,.round-btn,.sheet-close{transition:transform .24s cubic-bezier(.2,.8,.2,1),background .2s ease,color .2s ease}
+.svc-card:active,.krishi-row:active,.help-card:active,.shop-card:active{transform:scale(.985)}
+@media (hover:hover) and (pointer:fine){.svc-card:active:hover{transform:translateY(-1px) scale(.97)}}
+.seva-badge{animation:mBreathe 4.5s ease-in-out infinite}
+.searchbar{transition:border-color .2s ease,box-shadow .2s ease,transform .18s ease,background .2s ease}
+.searchbar:hover{border-color:#cddcc7;background:#fff;box-shadow:0 6px 16px rgba(25,45,30,.08)}
+.loc-btn{transition:transform .18s ease}
+.loc-btn:hover{transform:translateX(2px)}
+.loc-icon{transition:transform .2s ease,background .2s ease}
+.loc-btn:hover .loc-icon{transform:scale(1.08) rotate(-6deg)}
+
+/* detail */
+.hero img{animation:mHeroZoom .85s cubic-bezier(.2,.75,.25,1) backwards}
+.hero .hero-flag{animation:mFadeUp .45s .12s cubic-bezier(.2,.8,.2,1) backwards}
+.hero .round-btn{animation:mPop .4s .08s cubic-bezier(.2,1.3,.4,1) backwards}
+.rate-ico{transition:transform .2s ease}
+.rate-row:hover .rate-ico{transform:scale(1.08)}
+
+/* select / schedule / summary */
+.checkbox{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .16s cubic-bezier(.2,1.3,.4,1)}
+.select-row.selected .checkbox{animation:mPop .3s cubic-bezier(.2,1.3,.4,1) backwards}
+.select-row:active .checkbox{transform:scale(.88)}
+.sel-price{transition:transform .18s ease}
+.total-top strong{display:inline-block;transition:transform .18s ease}
+.view-scroll.m-forward .total-top strong,.total-box .total-top strong{animation:mPricePop .32s cubic-bezier(.2,1.3,.4,1)}
+.date-card,.time-chip{transition:transform .17s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,background .2s ease,border-color .2s ease,color .2s ease}
+.date-card:hover,.time-chip:hover{transform:translateY(-2px);border-color:#f0c092}
+.date-card:active,.time-chip:active{transform:scale(.95)}
+.date-card.active,.time-chip.active{animation:mPopSoft .34s cubic-bezier(.2,1.25,.4,1) backwards}
+.date-card.active:hover,.time-chip.active:hover{transform:translateY(-1px)}
+.problem-field{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.problem-field:focus-within{border-color:#6fbb66;box-shadow:0 0 0 3px rgba(47,143,70,.09);background:#fff}
+.bill-total strong{display:inline-block;animation:mPricePop .4s .12s cubic-bezier(.2,1.3,.4,1) backwards}
+.sum-card{box-shadow:0 8px 20px rgba(25,45,30,.06)}
+
+/* booking success */
+.confirm-wrap .success-ring{animation:popIn .5s cubic-bezier(.2,1.3,.4,1) backwards,mRingPulse 2.2s .45s ease-out 2}
+.success-ring.small{animation:popIn .5s cubic-bezier(.2,1.3,.4,1) backwards,mRingPulse 2.2s .45s ease-out 2}
+.confirm-wrap h1{animation:mFadeUp .4s .08s cubic-bezier(.2,.8,.2,1) backwards}
+.confirm-wrap .confirm-sub{animation:mFadeUp .4s .14s cubic-bezier(.2,.8,.2,1) backwards}
+.confirm-wrap .booking-id{animation:mPopSoft .4s .2s cubic-bezier(.2,1.2,.4,1) backwards}
+.confirm-wrap .confirm-card{animation:mCardUp .45s .22s cubic-bezier(.2,.8,.2,1) backwards}
+.confirm-wrap .btn-green{animation:mCardUp .45s .32s cubic-bezier(.2,.8,.2,1) backwards}
+
+/* bookings / timeline / quotes */
+.plain-head{animation:mFadeIn .3s ease backwards}
+.status-pill{transition:transform .18s ease}
+.booking-card .status-pill{animation:mPopSoft .3s ease backwards}
+.timeline{position:relative}
+.tl-step.current::before{animation:mDotPulse 1.9s ease-out infinite}
+.view-scroll.m-forward .tl-step.done::before,.view-scroll.m-up .tl-step.done::before,.view-scroll.m-stagger .tl-step.done::before{animation:mPop .35s cubic-bezier(.2,1.3,.4,1) backwards}
+.tl-step.current{font-weight:800}
+.quote-box{animation:mFadeUp .36s cubic-bezier(.2,.8,.2,1) backwards,mQuoteGlow 2.4s ease-in-out infinite alternate}
+.pay-due{animation:mFadeUp .3s ease backwards;box-shadow:0 0 0 0 rgba(236,122,28,0)}
+.pay-cta{overflow:hidden}
+.review-done{animation:mFadeUp .32s cubic-bezier(.2,.8,.2,1) backwards}
+.star-btn{transition:transform .16s cubic-bezier(.2,1.4,.4,1),background .18s ease,border-color .18s ease,color .18s ease}
+.star-btn:hover{transform:scale(1.14) rotate(-6deg)}
+.star-btn.on{animation:mPop .26s cubic-bezier(.2,1.3,.4,1) backwards}
+.dispute-box,.review-box{animation:mFadeUp .28s ease backwards}
+.booking-actions .btn-green,.booking-actions .btn-outline,.booking-actions .pay-cta{overflow:hidden}
+
+/* empty states / sheet / toast */
+.empty-block .big-ic,.p-empty .big-ic{animation:mBreathe 3s ease-in-out infinite}
+.sheet-mask{animation:mDimIn .24s ease backwards;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.sheet{animation:mSheetUp .32s cubic-bezier(.2,.85,.25,1) backwards}
+.sheet-close{transition:transform .22s ease,background .2s ease}
+.area-opt:hover{border-color:#cfe0ca;background:#fafcf8;transform:translateX(2px)}
+.area-opt.active{box-shadow:0 5px 14px rgba(47,143,70,.1)}
+.toast.show{animation:mToastUp .3s cubic-bezier(.2,1.2,.3,1)}
+.toast-admin.show{animation:mToastCenter .3s cubic-bezier(.2,1.2,.3,1)}
+
+/* ---------- Vendor / Dukaan Wala ---------- */
+.partner-head{animation:mFadeIn .3s ease backwards}
+.ph-btn{transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s ease}
+.ph-btn:hover{background:#f0f4ee;transform:rotate(90deg)}
+.p-card,.payment-card,.pending-card{animation:mCardUp .36s cubic-bezier(.2,.8,.2,1) backwards}
+.p-card .quote-msg,.p-card .p-block{animation:mFadeUp .3s ease backwards}
+.p-banner{animation:mFadeUp .34s cubic-bezier(.2,.8,.2,1) backwards}
+.p-banner .b-ic{animation:mPop .4s .08s cubic-bezier(.2,1.3,.4,1) backwards}
+.p-badges .badge-new{position:relative;overflow:hidden}
+.badge-new::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-130%) skewX(-18deg);animation:mShine 2.8s ease-in-out infinite}
+.pending-card .pc-ic{animation:mBreathe 3.1s ease-in-out infinite}
+.pending-card{position:relative;overflow:hidden}
+.pending-card::before{content:"";position:absolute;left:-30%;top:-60%;width:70%;height:190%;background:radial-gradient(closest-side,rgba(236,122,28,.1),transparent);pointer-events:none;animation:mDrift 5s ease-in-out infinite}
+.p-stats.quote .p-stat-ic{transition:transform .2s ease}
+.p-stat-edit:focus-within .p-stat-ic{transform:scale(1.1)}
+.p-quote-field,.re-field{transition:border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.p-quote-field:focus-within,.re-field:focus-within{box-shadow:0 0 0 3px rgba(47,143,70,.09)}
+.rate-edit-row{transition:transform .18s ease,border-color .2s ease,box-shadow .2s ease}
+@media (hover:hover) and (pointer:fine){
+  .rate-edit-row:hover{transform:translateY(-1px);border-color:#d4e2cf;box-shadow:0 6px 16px rgba(25,45,30,.06)}
+  .pay-row{transition:background .2s ease,transform .18s ease}
+  .pay-row:hover{background:#fafcf8}
+  .vendor-open-row{transition:border-color .2s ease,box-shadow .2s ease}
+  .vendor-open-row:hover{border-color:#d6e2d0;box-shadow:0 6px 15px rgba(25,45,30,.05)}
+  .toggle-pill:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(35,122,58,.16)}
+}
+.toggle-pill{transition:transform .18s ease,box-shadow .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
+.rate-calc{background-size:170% 170%;animation:mGradient 8s ease-in-out infinite alternate}
+.rate-calc .calc-strip strong{display:inline-block;transition:transform .15s ease}
+.calc-total div b{display:inline-block;animation:mPricePop .3s cubic-bezier(.2,1.3,.4,1) backwards}
+.earn-hero{background-size:190% 190%}
+.earn-hero .amount{display:inline-block;animation:mPricePop .45s cubic-bezier(.2,1.3,.4,1) backwards}
+.pay-row .pr-ic{transition:transform .2s ease}
+.pay-row:hover .pr-ic{transform:scale(1.08)}
+.pay-list{overflow:hidden}
+
+/* ---------- Admin panel ---------- */
+.adm-shell.intro{animation:mScaleIn .52s cubic-bezier(.2,.8,.2,1) backwards}
+.adm-shell.intro .adm-side{animation:mRowIn .5s cubic-bezier(.2,.8,.2,1) .05s backwards}
+.adm-shell.intro .adm-top{animation:mFadeUp .44s cubic-bezier(.2,.8,.2,1) .1s backwards}
+.adm-nav-btn{transition:background .2s ease,color .2s ease,transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.adm-nav-btn.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:#fff;opacity:.9}
+@media (hover:hover) and (pointer:fine){
+  .adm-nav-btn:hover{transform:translateX(3px)}
+  .adm-nav-btn.active:hover{transform:translateX(1px)}
+}
+.adm-stat{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .2s ease;animation:mCardUp .44s cubic-bezier(.2,.8,.2,1) backwards}
+.adm-stat:nth-child(2){animation-delay:.05s}
+.adm-stat:nth-child(3){animation-delay:.1s}
+.adm-stat:nth-child(4){animation-delay:.15s}
+@media (hover:hover) and (pointer:fine){
+  .adm-stat:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(25,50,70,.09);border-color:#d5e2ea}
+  .adm-stat:hover .adm-stat-ic{transform:scale(1.08) rotate(-4deg)}
+}
+.adm-stat-ic{transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.adm-card{animation:mCardUp .42s cubic-bezier(.2,.8,.2,1) backwards}
+.adm-col .adm-card:nth-child(2){animation-delay:.06s}
+.adm-col .adm-card:nth-child(3){animation-delay:.12s}
+.adm-content{scroll-behavior:smooth}
+.adm-content > .adm-crumb,.adm-content > .adm-tabs,.adm-content > .adm-filter-row,.adm-content > .adm-search-row{animation:mFadeUp .34s cubic-bezier(.2,.8,.2,1) backwards}
+
+/* charts */
+.adm-bar-track i{transform-origin:bottom;animation:mBarGrow .78s cubic-bezier(.2,.8,.2,1) backwards}
+.adm-bar-col:nth-child(2) .adm-bar-track i{animation-delay:.05s}
+.adm-bar-col:nth-child(3) .adm-bar-track i{animation-delay:.1s}
+.adm-bar-col:nth-child(4) .adm-bar-track i{animation-delay:.15s}
+.adm-bar-col:nth-child(5) .adm-bar-track i{animation-delay:.2s}
+.adm-bar-col:nth-child(6) .adm-bar-track i{animation-delay:.25s}
+.adm-bar-col:nth-child(7) .adm-bar-track i{animation-delay:.3s}
+.adm-bar-col.today .adm-bar-track i{box-shadow:0 0 14px rgba(236,122,28,.28)}
+.adm-cat-track i{transform-origin:left;animation:mBarFill .72s cubic-bezier(.2,.8,.2,1) backwards}
+.adm-cat-row:nth-child(2) .adm-cat-track i{animation-delay:.06s}
+.adm-cat-row:nth-child(3) .adm-cat-track i{animation-delay:.12s}
+.adm-cat-row:nth-child(4) .adm-cat-track i{animation-delay:.18s}
+.adm-cat-row:nth-child(5) .adm-cat-track i{animation-delay:.24s}
+.adm-cat-row:nth-child(n+6) .adm-cat-track i{animation-delay:.3s}
+
+/* admin rows */
+.adm-brow{animation:mFadeUp .32s ease backwards}
+.adm-brow:nth-child(2){animation-delay:.05s}
+.adm-brow:nth-child(3){animation-delay:.1s}
+.adm-brow:nth-child(4){animation-delay:.15s}
+.adm-brow:nth-child(n+5){animation-delay:.2s}
+.adm-brow.live{animation:mFadeUp .32s ease backwards,mQuoteGlow 2.3s ease-in-out infinite alternate}
+.adm-vrow{animation:mRowIn .32s ease backwards}
+.adm-vrow:nth-child(2){animation-delay:.05s}
+.adm-vrow:nth-child(3){animation-delay:.1s}
+.adm-vrow:nth-child(n+4){animation-delay:.15s}
+.adm-vrow .avatar{transition:transform .2s ease}
+.adm-vrow:hover .avatar{transform:scale(1.08)}
+.adm-vrow:hover .adm-vmeta b{color:#c25f10}
+.adm-vmeta b{transition:color .2s ease}
+.adm-dispute{animation:mRowIn .32s ease backwards}
+.adm-dispute:nth-of-type(2){animation-delay:.05s}
+.adm-dispute:nth-of-type(3){animation-delay:.1s}
+.adm-dispute:nth-of-type(n+4){animation-delay:.15s}
+.adm-table tbody tr{animation:mRowIn .34s cubic-bezier(.2,.8,.2,1) backwards;transition:background .18s ease}
+.adm-table tbody tr:nth-child(2){animation-delay:.035s}
+.adm-table tbody tr:nth-child(3){animation-delay:.07s}
+.adm-table tbody tr:nth-child(4){animation-delay:.105s}
+.adm-table tbody tr:nth-child(5){animation-delay:.14s}
+.adm-table tbody tr:nth-child(6){animation-delay:.175s}
+.adm-table tbody tr:nth-child(n+7){animation-delay:.2s}
+@media (hover:hover) and (pointer:fine){
+  .adm-table tbody tr:hover td{background:#f8fbfd}
+  .adm-table tbody tr.live-row:hover td{background:#fff5e8}
+  .adm-dispute:hover .adm-d-ic{transform:scale(1.08)}
+  .adm-price-row:hover .adm-price-main b{color:#c25f10}
+}
+.adm-d-ic{transition:transform .2s ease}
+.adm-price-row{animation:mFadeUp .3s ease backwards}
+.adm-price-row:nth-child(2){animation-delay:.035s}
+.adm-price-row:nth-child(3){animation-delay:.07s}
+.adm-price-row:nth-child(4){animation-delay:.105s}
+.adm-price-row:nth-child(n+5){animation-delay:.14s}
+.adm-price-main b{transition:color .2s ease}
+.adm-scroll{animation:mFadeIn .4s ease backwards}
+@media (hover:hover) and (pointer:fine){
+  .adm-price-row{border-radius:8px;transition:background .18s ease}
+  .adm-price-row:hover{background:#fafcfd}
+  .adm-pay-item:hover{background:#fafcfd}
+}
+.adm-pay-item{animation:mFadeUp .3s ease backwards;border-radius:8px;transition:background .18s ease}
+.adm-pay-item:nth-child(2){animation-delay:.05s}
+.adm-pay-item:nth-child(3){animation-delay:.1s}
+.adm-pay-item:nth-child(n+4){animation-delay:.15s}
+.adm-tab,.adm-filter,.adm-chip{transition:transform .17s cubic-bezier(.2,.8,.2,1),background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
+@media (hover:hover) and (pointer:fine){
+  .adm-tab:hover,.adm-filter:hover,.adm-chip:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(25,50,70,.08)}
+  .adm-chip.active:hover{box-shadow:0 6px 14px rgba(214,98,16,.25)}
+  .adm-tab.active:hover,.adm-filter.active:hover{box-shadow:0 6px 13px rgba(25,50,70,.18)}
+}
+.adm-tab.active,.adm-filter.active,.adm-chip.active{animation:mPopSoft .28s cubic-bezier(.2,1.2,.4,1) backwards}
+.adm-badge{animation:mFadeIn .35s ease backwards}
+.adm-live{animation:mLivePulse 1.8s ease-in-out infinite}
+.adm-pay-big,.report-hero{background-size:185% 185%;animation:mCardUp .42s cubic-bezier(.2,.8,.2,1) backwards,mGradient 8s ease-in-out infinite alternate}
+.adm-pay-big b{display:block;animation:mPricePop .42s .1s cubic-bezier(.2,1.3,.4,1) backwards}
+.report-big{animation:mPricePop .45s .1s cubic-bezier(.2,1.3,.4,1) backwards}
+.adm-report-btn{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease,border-color .2s ease}
+.adm-report-btn > .ic:last-child{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover) and (pointer:fine){
+  .adm-report-btn:hover{transform:translateY(-2px);background:#fff;border-color:#cfe0ec;box-shadow:0 8px 18px rgba(25,50,70,.08)}
+  .adm-report-btn:hover > .ic:last-child{transform:translateY(2px)}
+  .adm-link{display:inline-block;transition:transform .18s ease}
+  .adm-link:hover{transform:translateX(2px)}
+}
+.adm-btn,.adm-mini-btn{position:relative;overflow:hidden}
+.adm-empty{animation:mFadeIn .3s ease backwards}
+.adm-hint .ic,.adm-rule-note .ic{animation:mFadeIn .4s ease backwards}
+
+/* ---------- Reduced motion: keep all functions, remove movement ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .m-ripple{display:none !important}
+  .seva-badge,.bg-orb,.adm-live,.quote-box,.promo-banner,.subhead,.krishi-banner,.earn-hero,.rate-calc,.adm-pay-big,.report-hero,.progress span,.pending-card::before{animation:none !important}
+}

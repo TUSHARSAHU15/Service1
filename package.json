@@ -1,0 +1,19 @@
+{
+  "name": "apna-mistri",
+  "version": "1.0.0",
+  "description": "Apna Mistri — connected local services marketplace with Customer app, Dukaan Wala app and Admin panel.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/api-flow.js"
+  },
+  "keywords": ["apna-mistri", "local-services", "marketplace", "bhilai"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "sql.js": "^1.17.0"
+  }
+}
